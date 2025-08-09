@@ -1,0 +1,536 @@
+# README.md
+
+Project: Oui Real Estate TT — Multi-page, SEO-ready static site
+
+This code bundle contains a clean, multi-page static website you can publish for free (GitHub Pages or Netlify). It's built for SEO, mobile-first, and is structured so it can be converted to a WordPress theme later.
+
+---
+
+## Files included (each file is below this README in this document)
+- index.html
+- about.html
+- services.html
+- listings.html
+- contact.html
+- assets/css/style.css
+- assets/js/main.js
+- assets/data/listings.json (sample)
+
+---
+
+## Quick deployment
+
+**GitHub Pages**
+1. Create a new GitHub repo and push these files to the repo root (or a `docs/` folder).
+2. In repository settings -> Pages, choose branch `main` (or `gh-pages`) and root `/` (or `/docs`).
+3. Your site will be live at `https://<username>.github.io/<repo>/`.
+
+**Netlify**
+1. Connect your GitHub repo to Netlify.
+2. Set build command: none (static) and publish directory `/`.
+3. Deploy — free SSL is included.
+
+---
+
+## How to update listings without coding
+- Edit `assets/data/listings.json` and add new entries; the listings page reads this file.
+
+---
+
+## Notes for future WordPress migration
+- HTML files use semantic markup and distinct classes (`site-header`, `site-footer`, `listing-card`, `page-content`).
+- For migration, each HTML page maps to a WordPress template: `index.html` -> `front-page.php`, `listings.html` -> `archive-property.php` or custom post type loop, `about.html` -> `page-about.php`, etc.
+- Keep `assets/css/style.css` and `assets/js/main.js` — these become enqueued theme assets.
+- The JSON listing structure can be replaced by a custom post type (`property`) and templates for listing loops.
+
+---
+
+---
+
+<!-- index.html -->
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Oui Real Estate TT — Real Estate & Property Management in Trinidad</title>
+  <meta name="description" content="Oui Real Estate TT — Trusted real estate sales, property management and construction services in Trinidad & Tobago. Contact us in Sangre Grande.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Playfair+Display:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <meta property="og:title" content="Oui Real Estate TT — Real Estate & Property Management">
+  <meta property="og:description" content="Trusted real estate services in Trinidad & Tobago. View listings, learn about our services, and contact us.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="/assets/images/og-image.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">
+  {
+    "@context":"https://schema.org",
+    "@type":"RealEstateAgent",
+    "name":"Oui Real Estate TT",
+    "url":"https://example.com",
+    "logo":"https://example.com/assets/images/logo.png",
+    "telephone":"+1-868-492-0086",
+    "address":{
+      "@type":"PostalAddress",
+      "streetAddress":"Oropouche Road",
+      "addressLocality":"Sangre Grande",
+      "addressRegion":"Trinidad",
+      "addressCountry":"TT"
+    }
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/" class="logo">Oui Real Estate TT</a>
+      <nav class="main-nav" id="main-nav">
+        <a href="/">Home</a>
+        <a href="/about.html">About</a>
+        <a href="/services.html">Services</a>
+        <a href="/listings.html">Listings</a>
+        <a href="/contact.html" class="btn-ghost">Contact</a>
+      </nav>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">☰</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-inner">
+        <div class="hero-text">
+          <h1>Your Trusted Real Estate &amp; Property Management Partner in Trinidad &amp; Tobago</h1>
+          <p>Sales • Property Management • Construction — Serving Sangre Grande & beyond.</p>
+          <div class="cta-row">
+            <a href="/listings.html" class="btn">View Properties</a>
+            <a href="/contact.html" class="btn btn-outline">Contact Us</a>
+          </div>
+        </div>
+        <div class="hero-image" aria-hidden="true">
+          <img src="/assets/images/hero.jpg" alt="Sangre Grande property"/>
+        </div>
+      </div>
+    </section>
+
+    <section class="featured container">
+      <h2>Featured Listings</h2>
+      <div id="featured-grid" class="grid"></div>
+      <p class="view-all"><a href="/listings.html">See all listings →</a></p>
+    </section>
+
+    <section class="why container">
+      <h2>Why Choose Oui Real Estate TT?</h2>
+      <ul class="why-list">
+        <li>Local expertise in Sangre Grande and surrounding areas</li>
+        <li>Hands-on property management and maintenance network</li>
+        <li>Transparent fees and professionalism</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <h3>Oui Real Estate TT</h3>
+        <p>Oropouche Road, Sangre Grande<br>+1 (868) 492-0086</p>
+      </div>
+      <div>
+        <h4>Quick Links</h4>
+        <nav>
+          <a href="/listings.html">Listings</a>
+          <a href="/services.html">Services</a>
+          <a href="/contact.html">Contact</a>
+        </nav>
+      </div>
+      <div>
+        <h4>Follow</h4>
+        <div class="socials">
+          <a href="#">Facebook</a> · <a href="#">Instagram</a>
+        </div>
+      </div>
+    </div>
+    <div class="container copyright">© Oui Real Estate TT — All rights reserved.</div>
+  </footer>
+
+  <script src="/assets/js/main.js"></script>
+</body>
+</html>
+
+
+<!-- about.html -->
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>About — Oui Real Estate TT</title>
+  <meta name="description" content="Learn about Oui Real Estate TT — our mission, team, and commitment to property owners in Trinidad & Tobago.">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Playfair+Display:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/" class="logo">Oui Real Estate TT</a>
+      <nav class="main-nav" id="main-nav">
+        <a href="/">Home</a>
+        <a href="/about.html">About</a>
+        <a href="/services.html">Services</a>
+        <a href="/listings.html">Listings</a>
+        <a href="/contact.html" class="btn-ghost">Contact</a>
+      </nav>
+      <button class="nav-toggle" id="navToggle2" aria-label="Toggle navigation">☰</button>
+    </div>
+  </header>
+
+  <main class="container page-content">
+    <h1>About Us</h1>
+    <p>Oui Real Estate TT is a locally owned real estate agency based in Sangre Grande. We specialize in residential sales, property management (50% of first month's rent to secure a tenant, 10% thereafter), and small-to-medium construction projects.</p>
+
+    <h2>Our Mission</h2>
+    <p>To provide transparent, reliable, and localised property services that protect our clients' investments and grow community value.</p>
+
+    <h2>Our Team</h2>
+    <p>A small, experienced team with deep knowledge of the East Trinidad property market.</p>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <h3>Oui Real Estate TT</h3>
+        <p>Oropouche Road, Sangre Grande<br>+1 (868) 492-0086</p>
+      </div>
+      <div>
+        <h4>Quick Links</h4>
+        <nav>
+          <a href="/listings.html">Listings</a>
+          <a href="/services.html">Services</a>
+          <a href="/contact.html">Contact</a>
+        </nav>
+      </div>
+    </div>
+    <div class="container copyright">© Oui Real Estate TT — All rights reserved.</div>
+  </footer>
+  <script src="/assets/js/main.js"></script>
+</body>
+</html>
+
+
+<!-- services.html -->
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Services — Oui Real Estate TT</title>
+  <meta name="description" content="Real estate sales, property management and construction services offered by Oui Real Estate TT in Trinidad & Tobago.">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Playfair+Display:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/" class="logo">Oui Real Estate TT</a>
+      <nav class="main-nav" id="main-nav">
+        <a href="/">Home</a>
+        <a href="/about.html">About</a>
+        <a href="/services.html">Services</a>
+        <a href="/listings.html">Listings</a>
+        <a href="/contact.html" class="btn-ghost">Contact</a>
+      </nav>
+      <button class="nav-toggle" id="navToggle3" aria-label="Toggle navigation">☰</button>
+    </div>
+  </header>
+
+  <main class="container page-content">
+    <h1>Services</h1>
+    <section>
+      <h2>Real Estate Sales</h2>
+      <p>We market properties to local and regional buyers, prepare listings, host viewings, and guide vendors through negotiations and closings.</p>
+    </section>
+    <section>
+      <h2>Property Management</h2>
+      <p>Full service property management: tenant placement, rent collection, maintenance coordination (we subcontract plumbing, electrical and repairs to trusted local contractors). Fees: 50% of the first month's rent for securing a tenant, then 10% ongoing management.</p>
+    </section>
+    <section>
+      <h2>Construction & Contracting</h2>
+      <p>Small-to-medium construction and renovation projects with local materials and labour. We provide quantity estimates and contractor management for owner-clients.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <h3>Oui Real Estate TT</h3>
+        <p>Oropouche Road, Sangre Grande<br>+1 (868) 492-0086</p>
+      </div>
+      <div>
+        <h4>Quick Links</h4>
+        <nav>
+          <a href="/listings.html">Listings</a>
+          <a href="/services.html">Services</a>
+          <a href="/contact.html">Contact</a>
+        </nav>
+      </div>
+    </div>
+    <div class="container copyright">© Oui Real Estate TT — All rights reserved.</div>
+  </footer>
+  <script src="/assets/js/main.js"></script>
+</body>
+</html>
+
+
+<!-- listings.html -->
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Listings — Oui Real Estate TT</title>
+  <meta name="description" content="Browse houses, land and properties for sale in Trinidad & Tobago. Contact Oui Real Estate TT for more details.">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Playfair+Display:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/" class="logo">Oui Real Estate TT</a>
+      <nav class="main-nav" id="main-nav">
+        <a href="/">Home</a>
+        <a href="/about.html">About</a>
+        <a href="/services.html">Services</a>
+        <a href="/listings.html">Listings</a>
+        <a href="/contact.html" class="btn-ghost">Contact</a>
+      </nav>
+      <button class="nav-toggle" id="navToggle4" aria-label="Toggle navigation">☰</button>
+    </div>
+  </header>
+
+  <main class="container page-content">
+    <h1>Property Listings</h1>
+    <p>Click any listing to contact us via WhatsApp for viewing and details.</p>
+    <div id="listings-grid" class="grid"></div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <h3>Oui Real Estate TT</h3>
+        <p>Oropouche Road, Sangre Grande<br>+1 (868) 492-0086</p>
+      </div>
+      <div>
+        <h4>Quick Links</h4>
+        <nav>
+          <a href="/listings.html">Listings</a>
+          <a href="/services.html">Services</a>
+          <a href="/contact.html">Contact</a>
+        </nav>
+      </div>
+    </div>
+    <div class="container copyright">© Oui Real Estate TT — All rights reserved.</div>
+  </footer>
+  <script src="/assets/js/main.js"></script>
+</body>
+</html>
+
+
+<!-- contact.html -->
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact — Oui Real Estate TT</title>
+  <meta name="description" content="Contact Oui Real Estate TT — real estate and property management in Sangre Grande. WhatsApp, email, or visit our office.">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Playfair+Display:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/" class="logo">Oui Real Estate TT</a>
+      <nav class="main-nav" id="main-nav">
+        <a href="/">Home</a>
+        <a href="/about.html">About</a>
+        <a href="/services.html">Services</a>
+        <a href="/listings.html">Listings</a>
+        <a href="/contact.html" class="btn-ghost">Contact</a>
+      </nav>
+      <button class="nav-toggle" id="navToggle5" aria-label="Toggle navigation">☰</button>
+    </div>
+  </header>
+
+  <main class="container page-content contact-page">
+    <h1>Contact Us</h1>
+    <p>Reach us quickly via WhatsApp or fill the form below and we'll reply within one business day.</p>
+
+    <div class="contact-grid">
+      <div class="contact-card">
+        <h3>Message on WhatsApp</h3>
+        <p>Click the button to start chat.</p>
+        <a href="https://wa.me/18684920086?text=Hello%20Oui%20Real%20Estate%20TT%20I%20am%20interested%20in%20a%20property" class="btn">WhatsApp Us</a>
+      </div>
+
+      <div class="contact-card">
+        <h3>Email / Form</h3>
+        <form id="contactForm" action="https://formspree.io/f/your-form-id" method="POST">
+          <label>Name<input name="name" required></label>
+          <label>Email<input type="email" name="email" required></label>
+          <label>Message<textarea name="message" required></textarea></label>
+          <button type="submit" class="btn">Send</button>
+        </form>
+      </div>
+    </div>
+
+    <h2>Office Location</h2>
+    <div class="map-wrap">
+      <iframe title="Oui Real Estate TT office" src="https://www.google.com/maps/embed?pb=!1m18" loading="lazy"></iframe>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <h3>Oui Real Estate TT</h3>
+        <p>Oropouche Road, Sangre Grande<br>+1 (868) 492-0086</p>
+      </div>
+      <div>
+        <h4>Quick Links</h4>
+        <nav>
+          <a href="/listings.html">Listings</a>
+          <a href="/services.html">Services</a>
+          <a href="/contact.html">Contact</a>
+        </nav>
+      </div>
+    </div>
+    <div class="container copyright">© Oui Real Estate TT — All rights reserved.</div>
+  </footer>
+  <script src="/assets/js/main.js"></script>
+</body>
+</html>
+
+
+<!-- assets/data/listings.json (sample) -->
+[
+  {
+    "id": "p-001",
+    "title": "3-Bed House — Sangre Grande",
+    "price": "TT$950,000",
+    "location": "Sangre Grande",
+    "image": "/assets/images/listing1.jpg",
+    "short": "Well-kept 3-bed family home near schools and transport",
+    "whatsapp": "https://wa.me/18684920086?text=I%20am%20interested%20in%20p-001"
+  },
+  {
+    "id": "p-002",
+    "title": "2-Acre Land — North Manzanilla",
+    "price": "TT$1,200,000",
+    "location": "North Manzanilla",
+    "image": "/assets/images/listing2.jpg",
+    "short": "Large parcel ideal for subdivision or private estate",
+    "whatsapp": "https://wa.me/18684920086?text=I%20am%20interested%20in%20p-002"
+  }
+]
+
+
+<!-- assets/css/style.css -->
+/* Oui Real Estate TT — core stylesheet */
+:root{
+  --bg:#ffffff;
+  --text:#1f2937;
+  --muted:#6b7280;
+  --accent:#D4AF37; /* chrome gold accent */
+  --accent-dark:#b3892d;
+  --nav-height:70px;
+  --container:1100px;
+  --radius:12px;
+}
+*{box-sizing:border-box}
+body{font-family:Inter,system-ui,Arial,sans-serif;margin:0;color:var(--text);background:var(--bg);-webkit-font-smoothing:antialiased}
+.container{max-width:var(--container);margin:0 auto;padding:1rem}
+.header-inner{display:flex;align-items:center;justify-content:space-between;height:var(--nav-height)}
+.logo{font-family:Playfair Display,serif;font-size:1.25rem;color:var(--accent);text-decoration:none}
+.main-nav a{margin:0 0.6rem;text-decoration:none;color:var(--text)}
+.nav-toggle{display:none;background:none;border:0;font-size:1.4rem}
+.btn{background:var(--accent);color:#fff;padding:0.6rem 1rem;border-radius:8px;text-decoration:none;display:inline-block}
+.btn-outline{background:transparent;border:2px solid var(--accent);color:var(--accent);padding:0.5rem 0.9rem;border-radius:8px}
+.btn-ghost{border:1px solid transparent}
+.hero{padding:2.5rem 0}
+.hero-inner{display:grid;grid-template-columns:1fr 420px;gap:2rem;align-items:center}
+.hero-text h1{font-family:Playfair Display,serif;font-size:2rem;margin:0 0 0.5rem}
+.hero-image img{width:100%;border-radius:12px;object-fit:cover}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem}
+.listing-card{border-radius:12px;overflow:hidden;border:1px solid #eee;background:#fff}
+.listing-card img{width:100%;height:160px;object-fit:cover}
+.listing-card .body{padding:0.75rem}
+.why-list{display:flex;gap:1rem;list-style:none;padding:0}
+.site-footer{border-top:1px solid #eee;padding:2rem 0;margin-top:2rem}
+.footer-grid{display:flex;gap:2rem;justify-content:space-between}
+.copyright{margin-top:1rem;color:var(--muted);font-size:0.9rem}
+.page-content{padding:2rem 0}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.contact-card{background:#fff;padding:1rem;border-radius:10px;border:1px solid #eee}
+.map-wrap iframe{width:100%;height:320px;border-radius:8px;border:0}
+
+/* responsive */
+@media(max-width:900px){
+  .hero-inner{grid-template-columns:1fr}
+  .nav-toggle{display:block}
+  .main-nav{display:none}
+  .footer-grid{flex-direction:column}
+  .contact-grid{grid-template-columns:1fr}
+}
+
+/* small utilities */
+.view-all{margin-top:0.5rem;text-align:right}
+
+
+/* accessible focus */
+a:focus,button:focus{outline:3px solid rgba(212,175,55,0.25);outline-offset:2px}
+
+
+<!-- assets/js/main.js -->
+/* Simple JS for navigation and listings rendering */
+const navToggle = document.getElementById('navToggle') || document.getElementById('navToggle2') || document.getElementById('navToggle3') || document.getElementById('navToggle4') || document.getElementById('navToggle5');
+const mainNav = document.getElementById('main-nav');
+if(navToggle && mainNav){
+  navToggle.addEventListener('click', ()=>{
+    if(mainNav.style.display === 'block') mainNav.style.display = '';
+    else mainNav.style.display = 'block';
+  });
+}
+
+// Fetch sample listings and render to both featured and listing pages
+async function loadListings(){
+  try{
+    const res = await fetch('/assets/data/listings.json');
+    if(!res.ok) return;
+    const data = await res.json();
+    const featured = document.getElementById('featured-grid');
+    const listingsGrid = document.getElementById('listings-grid');
+    data.forEach(item=>{
+      const card = document.createElement('article');
+      card.className = 'listing-card';
+      card.innerHTML = `
+        <img src="${item.image}" alt="${item.title}">
+        <div class="body">
+          <h3>${item.title}</h3>
+          <p class="muted">${item.location} · <strong>${item.price}</strong></p>
+          <p>${item.short}</p>
+          <p><a class="btn" href="${item.whatsapp}" target="_blank" rel="noopener">Enquire</a></p>
+        </div>
+      `;
+      if(featured && (data.indexOf(item) < 3)) featured.appendChild(card);
+      if(listingsGrid) listingsGrid.appendChild(card.cloneNode(true));
+    });
+  }catch(e){console.warn('Could not load listings',e)}
+}
+
+if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', loadListings);
+else loadListings();
+
+
+
+
+<!-- END OF DOCUMENT -->
